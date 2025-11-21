@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人博客 · 灵感集</title>
+  <style>
+    :root {
+      --bg: #0d1a26;
+      --panel: rgba(255, 255, 255, 0.06);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --text: #e8f1fb;
+      --muted: #9fb5cc;
+      --accent: #f2b880;
+      --accent-2: #31d8c0;
+      --border: rgba(255, 255, 255, 0.16);
+      --blur: 18px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --font-sans: "Manrope", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+      --font-display: "Playfair Display", "Times New Roman", "Constantia", serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: radial-gradient(circle at 15% 20%, rgba(49, 216, 192, 0.18), transparent 28%),
+                  radial-gradient(circle at 80% 20%, rgba(242, 184, 128, 0.2), transparent 28%),
+                  linear-gradient(135deg, #0b1320 0%, #0f2436 70%, #0e1c2c 100%);
+      padding: 48px 24px 72px;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      padding: 28px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    header::before, header::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle, rgba(49, 216, 192, 0.12) 0, transparent 60%);
+      filter: blur(30px);
+      transform: rotate(-6deg);
+      opacity: 0.6;
+      z-index: -1;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    header::after {
+      background: radial-gradient(circle, rgba(242, 184, 128, 0.14) 0, transparent 60%);
+      transform: rotate(8deg);
+      animation-delay: -3s;
+    }
+
+    @keyframes float {
+      from { transform: translate3d(-4px, -6px, 0) rotate(-3deg); }
+      to { transform: translate3d(6px, 6px, 0) rotate(3deg); }
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hero-title {
+      flex: 1 1 320px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-2);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .name {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 46px);
+      margin: 12px 0 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .tagline {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border 0.18s ease, background 0.18s ease;
+      backdrop-filter: blur(var(--blur));
+    }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--accent) 0%, #f5c89e 100%);
+      color: #0f1a24;
+      box-shadow: 0 16px 30px rgba(242, 184, 128, 0.35);
+      border-color: transparent;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 1px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+
+    .about .blurb {
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card .meta {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+      color: var(--accent-2);
+    }
+
+    .card .title {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text);
+      margin: 2px 0;
+    }
+
+    .card .desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .timeline {
+      border-left: 1px dashed var(--border);
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      border: 2px solid #0c1a26;
+      left: -23px;
+      top: 4px;
+      box-shadow: 0 0 0 6px rgba(49, 216, 192, 0.08);
+    }
+
+    .cta {
+      background: linear-gradient(120deg, rgba(49, 216, 192, 0.2), rgba(242, 184, 128, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      text-align: center;
+      padding: 22px;
+    }
+
+    .cta input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text);
+      margin: 8px 0;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 32px 16px 56px; }
+      header { padding: 22px; }
+      .hero-top { gap: 16px; }
+      .hero-actions { width: 100%; }
+      .btn { flex: 1 1 auto; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="hero-top">
+        <div class="hero-title">
+          <div class="eyebrow">个人博客 · Portfolio</div>
+          <div class="name">陈柚子 · 设计感博客作者</div>
+          <p class="tagline">持续记录前端体验设计、写作思考与生活灵感。让每一篇文章都像一张明信片，寄给在路上的你。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#posts">阅读精选文章</a>
+            <a class="btn secondary" href="#contact">联系我</a>
+          </div>
+          <div class="pill">
+            • 专注审美一致性 · 叙事式写作 · 真实创作记录
+          </div>
+        </div>
+        <div style="max-width: 260px; width: 100%;">
+          <section class="card" style="height: 100%;">
+            <div class="meta">现在在想</div>
+            <div class="title">“如何让文字有温度？”</div>
+            <div class="desc">正在迭代博客样式、练习短文速写，并把每周灵感整理成可复用的设计模式。</div>
+            <div class="tags">
+              <span class="chip">写作</span>
+              <span class="chip">设计语言</span>
+              <span class="chip">日常记录</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout-grid" style="margin-top: 22px;">
+      <section id="about">
+        <h2>关于我</h2>
+        <div class="about">
+          <div class="blurb">
+            你好，我是柚子，一名偏爱细节的前端设计师。这里记录设计方法、前端实践以及写作随想，偶尔也会聊生活方式与城市漫步。
+          </div>
+          <div class="stats">
+            <div class="stat-card">
+              <strong>128</strong> 篇原创文章
+            </div>
+            <div class="stat-card">
+              <strong>6</strong> 年创作和设计经验
+            </div>
+            <div class="stat-card">
+              <strong>73k</strong> 月阅读
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="cta">
+        <h2>来聊聊</h2>
+        <div>想合作写作、设计咨询，或只是打个招呼？留下邮箱，我会尽快回复。</div>
+        <input type="email" placeholder="你的邮箱 address@example.com" aria-label="邮箱">
+        <a class="btn primary" style="width: 100%; justify-content: center;">发送</a>
+      </section>
+    </div>
+
+    <section id="posts" style="margin-top: 18px;">
+      <h2>精选文章</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="meta">体验 · 2025</div>
+          <div class="title">写一篇“会呼吸”的文章版面</div>
+          <div class="desc">总结六个让排版变轻盈的技巧：留白的节奏、对比的层次、字体的温度，以及如何在暗色背景保持可读性。</div>
+          <div class="tags">
+            <span class="chip">UI语感</span>
+            <span class="chip">排版</span>
+            <span class="chip">设计方法</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="meta">写作 · 笔记</div>
+          <div class="title">如何把碎片笔记变成长文</div>
+          <div class="desc">从灵感抓取、卡片整理到一稿一改的实操步骤，附 Notion + Obsidian 的模板切换技巧。</div>
+          <div class="tags">
+            <span class="chip">写作</span>
+            <span class="chip">知识整理</span>
+            <span class="chip">工具流</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="meta">前端 · 组件</div>
+          <div class="title">让动画服务内容，而非炫技</div>
+          <div class="desc">从微交互到页面过渡的节奏感设计，附上两段轻量 CSS 动画示例和常用 easing 速查表。</div>
+          <div class="tags">
+            <span class="chip">动画</span>
+            <span class="chip">CSS</span>
+            <span class="chip">体验设计</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="meta">生活 · 城市</div>
+          <div class="title">周末漫步路线：咖啡、书店与小巷</div>
+          <div class="desc">记录一条 5 公里步行路线：从老书店到河边咖啡，附可下载的手绘地图与伴奏歌单。</div>
+          <div class="tags">
+            <span class="chip">生活方式</span>
+            <span class="chip">城市漫步</span>
+            <span class="chip">灵感</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout-grid" style="margin-top: 18px;">
+      <section>
+        <h2>创作与项目</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="meta">2025 · 深入</div>
+            <div class="title">「写作引擎」系列</div>
+            <div class="desc">以周更形式拆解长文的结构、节奏与语言，提供可打印的提纲卡片。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="meta">2024 · 产品</div>
+            <div class="title">设计风格板组件库</div>
+            <div class="desc">沉淀博客视觉语言，封装颜色体系、动态卡片、标签与滚动 reveal 动画。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="meta">2023 · 生活</div>
+            <div class="title">「城市温度计」</div>
+            <div class="desc">双语城市漫步手帐，用摄影 + 手写标题讲述街巷里的小店故事。</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>常用标签与话题</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+          <div class="chip">体验写作</div>
+          <div class="chip">设计思考</div>
+          <div class="chip">个人知识库</div>
+          <div class="chip">CSS 动效</div>
+          <div class="chip">审美训练</div>
+          <div class="chip">阅读笔记</div>
+          <div class="chip">城市散步</div>
+          <div class="chip">摄影手记</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      <span>© 2025 陈柚子 · 保持好奇</span>
+      <span>·</span>
+      <span>订阅更新：每周一/三 · 不打扰你的收件箱</span>
+    </div>
+  </div>
+</body>
+</html>
